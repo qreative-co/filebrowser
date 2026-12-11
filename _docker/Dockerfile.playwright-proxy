@@ -1,4 +1,6 @@
 FROM ghcr.io/gtsteffaniak/playwright-base:latest
+# OS packages upgraded at build time: a cached base layer otherwise keeps the OS it was first pulled with (fleet shape os-upgrade).
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY [ "./_docker/src/proxy/", "./" ]
 WORKDIR /app/frontend

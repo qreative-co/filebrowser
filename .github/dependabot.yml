@@ -1,0 +1,7 @@
+version: 2
+updates:
+  # Base images are bumped like npm deps (fleet shape dependabot-docker).
+  - package-ecosystem: "docker"
+    directory: "/_docker"
+    schedule:
+      interval: "weekly"
