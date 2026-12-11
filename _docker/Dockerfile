@@ -24,6 +24,8 @@ WORKDIR /build/frontend
 RUN npm run build:docker
 
 FROM alpine:latest
+# OS packages upgraded at build time: a cached base layer otherwise keeps the OS it was first pulled with (fleet shape os-upgrade).
+RUN apk upgrade --no-cache
 COPY --from=ffmpeg [ "/ffmpeg", "/ffprobe", "/usr/local/bin/" ]
 ENV FILEBROWSER_FFMPEG_PATH="/usr/local/bin/"
 ENV FILEBROWSER_DATABASE_PATH="/home/filebrowser/data/database.sqlite"

@@ -2,6 +2,8 @@
 # Local all-browser runs: make playwright-perf-base + compose PLAYWRIGHT_BASE_IMAGE.
 ARG PLAYWRIGHT_BASE_IMAGE=ghcr.io/gtsteffaniak/playwright-base:chromium
 FROM ${PLAYWRIGHT_BASE_IMAGE} AS perf
+# OS packages upgraded at build time: a cached base layer otherwise keeps the OS it was first pulled with (fleet shape os-upgrade).
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 
 COPY [ "./_docker/src/performance/", "./" ]
