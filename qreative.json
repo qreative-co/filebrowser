@@ -1,3 +1,4 @@
 {
-  "kind": "fork"
+  "kind": "retired",
+  "retiredFrom": "fork"
 }
