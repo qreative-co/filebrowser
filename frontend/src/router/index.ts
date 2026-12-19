@@ -247,6 +247,7 @@ router.beforeResolve(async (to, from) => {
 router.afterEach((to) => {
   // Only postMessage if running in an iframe
   if (window.self !== window.top) {
+    // nosemgrep: wildcard-postmessage-configuration -- upstream iframe-embedding feature; the embedder's origin is unknown and the message carries only the in-app route path
     window.parent.postMessage(
       {
         type: "filebrowser:navigation",
